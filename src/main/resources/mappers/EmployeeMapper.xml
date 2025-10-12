@@ -7,4 +7,11 @@
         SELECT ID, NAME, DEPARTMENT, SALARY, JOIN_DATE
         FROM DB2INST1.EMPLOYEE
     </select>
+    <select id="searchEmployees" parameterType="string" resultType="bimatlaptrinh.com.db2demo.entity.Employee">
+        SELECT ID, NAME, DEPARTMENT, SALARY, JOIN_DATE
+        FROM EMPLOYEE
+        WHERE LOWER(NAME) LIKE '%' || LOWER(#{keyword}) || '%'
+           OR LOWER(DEPARTMENT) LIKE '%' || LOWER(#{keyword}) || '%'
+    </select>
+
 </mapper>

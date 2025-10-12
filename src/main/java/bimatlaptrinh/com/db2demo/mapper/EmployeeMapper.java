@@ -8,4 +8,5 @@ import java.util.List;
 public interface EmployeeMapper {
 
     List<Employee> findAll();
+    List<Employee> searchEmployees(String keyword);
 }

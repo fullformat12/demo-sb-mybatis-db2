@@ -19,4 +19,8 @@ public class EmployeeController {
     public List<Employee> getAllEmployees() {
         return employeeService.getAllEmployees();
     }
+    @GetMapping("/search")
+    public List<Employee> searchEmployees(@RequestParam(required = false) String keyword) {
+        return employeeService.searchEmployees(keyword);
+    }
 }

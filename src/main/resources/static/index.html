@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Employees – jqxGrid</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/jqwidgets-scripts@18.0.0/jqwidgets/styles/jqx.base.css" />
+    <!-- jQuery -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <!-- jqWidgets: one file for everything -->
+    <script src="https://cdn.jsdelivr.net/npm/jqwidgets-scripts@18.0.0/jqwidgets/jqx-all.js"></script>
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 0; padding: 20px; background: #fafafa; }
+        h2 { text-align: center; margin-bottom: 24px; }
+        #searchBar { text-align: center; margin-bottom: 20px; }
+        #searchInput {
+            padding: 8px;
+            width: 250px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        #searchBtn {
+            padding: 8px 16px;
+            margin-left: 8px;
+            border: none;
+            background: #007bff;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        #searchBtn:hover {
+            background: #0056b3;
+        }
+        #employeeGrid { margin: 0 auto; max-width: 1200px; }
+    </style>
+</head>
+<body>
+<h2>Danh sách nhân viên (DB2 → Spring Boot → jqxGrid)</h2>
+<div id="searchBar">
+    <input id="searchInput" type="text" placeholder="Nhập tên hoặc phòng ban..." />
+    <button id="searchBtn">Tìm kiếm</button>
+</div>
+<div id="employeeGrid"></div>
+<script src="app.js"></script>
+</body>
+</html>
