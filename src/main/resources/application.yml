@@ -17,4 +17,7 @@ logging:
   level:
     org.mybatis: DEBUG
     bimatlaptrinh.com.db2demo.mapper: DEBUG
+  file.name: logs/app.log
+  level.org.springframework: INFO
+
 

@@ -14,4 +14,18 @@
            OR LOWER(DEPARTMENT) LIKE '%' || LOWER(#{keyword}) || '%'
     </select>
 
+
+    <resultMap id="EmployeeMap" type="bimatlaptrinh.com.db2demo.entity.Employee">
+        <result column="NAME"     property="name"/>
+        <result column="DEPARTMENT"     property="department"/>
+        <result column="SALARY"         property="salary"/>
+        <result column="JOIN_DATE"        property="joinDate"/>
+    </resultMap>
+
+    <!-- Áp dụng filter tên/phòng ban nếu có (phục vụ report theo tiêu chí frontend hiện tại) -->
+    <select id="findForReport" resultMap="EmployeeMap">
+        SELECT e.NAME, e.DEPARTMENT, e.SALARY, e.JOIN_DATE
+        FROM EMPLOYEE e
+    </select>
+
 </mapper>

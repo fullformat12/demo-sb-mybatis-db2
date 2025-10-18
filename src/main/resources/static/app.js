@@ -52,3 +52,22 @@ $(function () {
         }
     });
 });
+
+// Nút tải báo cáo
+document.getElementById('btnExport').addEventListener('click', function () {
+    fetch('/api/employees/report')
+        .then(r => r.blob())
+        .then(blob => {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'EmployeeReport.pdf';
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+});
+
+// Nút xem trực tiếp
+document.getElementById('btnView').addEventListener('click', function () {
+    window.open('/api/employees/report/view', '_blank');
+});
