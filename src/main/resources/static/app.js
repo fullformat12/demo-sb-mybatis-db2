@@ -71,3 +71,23 @@ document.getElementById('btnExport').addEventListener('click', function () {
 document.getElementById('btnView').addEventListener('click', function () {
     window.open('/api/employees/report/view', '_blank');
 });
+
+document.getElementById('btnExcel').addEventListener('click', function () {
+    const name = (document.getElementById('searchName')?.value || '').trim();
+    const dept = (document.getElementById('searchDept')?.value || '').trim();
+
+    const params = new URLSearchParams();
+    if (name) params.append('name', name);
+    if (dept) params.append('dept', dept);
+
+    fetch('/api/employees/export-excel?' + params.toString())
+        .then(r => r.blob())
+        .then(blob => {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'EmployeeReport.xlsx';
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+});

@@ -56,5 +56,19 @@ public class EmployeeController {
                 .body(pdf);
     }
 
+    @GetMapping("/export-excel")
+    public ResponseEntity<byte[]> exportExcel(
+            @RequestParam(required = false) String name,
+            @RequestParam(required = false) String dept) {
+
+        byte[] excel = reportService.exportEmployeeExcel(name, dept);
+
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType(
+                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))
+                .header(HttpHeaders.CONTENT_DISPOSITION,
+                        "attachment; filename=\"EmployeeReport.xlsx\"")
+                .body(excel);
+    }
 
 }
